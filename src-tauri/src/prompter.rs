@@ -1,7 +1,10 @@
 //! The prompter panel: a borderless, transparent, always-on-top window
 //! that is left out of screen capture.
 
-use serde::Deserialize;
+use std::path::PathBuf;
+use std::sync::Mutex;
+
+use serde::{Deserialize, Serialize};
 use tauri::{
     AppHandle, LogicalSize, Manager, PhysicalPosition, Runtime, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder,
@@ -10,6 +13,51 @@ use tauri::{
 use crate::platform::{self, ScreenInfo};
 
 pub const LABEL: &str = "prompter";
+
+/// The current placement ("camera" or "free"), so a move can tell whether to remember it.
+#[derive(Default)]
+pub struct Placement(Mutex<String>);
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+struct SavedPosition {
+    x: i32,
+    y: i32,
+}
+
+fn position_file(app: &AppHandle) -> Option<PathBuf> {
+    app.path().app_config_dir().ok().map(|d| d.join("panel-position.json"))
+}
+
+fn load_position(app: &AppHandle) -> Option<SavedPosition> {
+    let text = std::fs::read_to_string(position_file(app)?).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+/// Only restore a position that is still on a connected screen.
+fn on_some_monitor(window: &WebviewWindow, pos: SavedPosition) -> bool {
+    window.available_monitors().unwrap_or_default().iter().any(|m| {
+        let (mp, ms) = (m.position(), m.size());
+        pos.x >= mp.x
+            && pos.y >= mp.y
+            && pos.x < mp.x + ms.width as i32
+            && pos.y < mp.y + ms.height as i32
+    })
+}
+
+/// Called when the prompter window moves: remember where a floating panel was dragged to.
+pub fn on_moved(app: &AppHandle, pos: PhysicalPosition<i32>) {
+    let floating = app.state::<Placement>().0.lock().map(|p| *p == "free").unwrap_or(false);
+    if !floating {
+        return;
+    }
+    let Some(path) = position_file(app) else { return };
+    if let Some(dir) = path.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    if let Ok(text) = serde_json::to_string(&SavedPosition { x: pos.x, y: pos.y }) {
+        let _ = std::fs::write(path, text);
+    }
+}
 
 pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<WebviewWindow<R>> {
     let window = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("prompter.html".into()))
@@ -55,7 +103,18 @@ pub fn layout_prompter(app: AppHandle, layout: PanelLayout) -> Result<ScreenInfo
         .set_size(LogicalSize::new(layout.width, layout.height))
         .map_err(|e| e.to_string())?;
 
-    if layout.placement == "camera" {
+    if let Ok(mut placement) = app.state::<Placement>().0.lock() {
+        *placement = layout.placement.clone();
+    }
+
+    if layout.placement == "free" {
+        // Put a floating panel back where the user last dragged it.
+        if let Some(pos) = load_position(&app).filter(|p| on_some_monitor(&window, *p)) {
+            window
+                .set_position(PhysicalPosition::new(pos.x, pos.y))
+                .map_err(|e| e.to_string())?;
+        }
+    } else if layout.placement == "camera" {
         let monitor = window
             .current_monitor()
             .ok()

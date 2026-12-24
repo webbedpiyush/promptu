@@ -11,6 +11,7 @@ pub fn run() {
     let builder = builder.plugin(tauri_nspanel::init());
 
     builder
+        .manage(prompter::Placement::default())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             let window = prompter::create(app.handle())?;
@@ -25,8 +26,12 @@ pub fn run() {
         // The prompter is a hidden helper window, so it would keep the app alive
         // with nothing on screen. Closing the editor quits Promptu.
         .on_window_event(|window, event| {
-            if window.label() == "main" && matches!(event, WindowEvent::Destroyed) {
-                window.app_handle().exit(0);
+            match event {
+                WindowEvent::Destroyed if window.label() == "main" => window.app_handle().exit(0),
+                WindowEvent::Moved(pos) if window.label() == prompter::LABEL => {
+                    prompter::on_moved(window.app_handle(), *pos)
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![
