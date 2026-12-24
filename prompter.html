@@ -7,7 +7,15 @@
     <link rel="stylesheet" href="/src/prompter/prompter.css" />
   </head>
   <body>
-    <div id="panel"></div>
+    <div id="panel" class="panel">
+      <div id="grip" class="grip" data-tauri-drag-region></div>
+      <div id="viewport" class="viewport">
+        <div id="track" class="track"></div>
+      </div>
+      <div id="countdown" class="countdown" hidden></div>
+      <div id="badge" class="badge"></div>
+      <div id="bar" class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    </div>
     <script type="module" src="/src/prompter/main.ts"></script>
   </body>
 </html>

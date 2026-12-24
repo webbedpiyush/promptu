@@ -1,1 +1,119 @@
-html, body { margin: 0; background: transparent; }
+:root {
+  --bg-opacity: 0.92;
+  --font-size: 22px;
+  --top-inset: 0px;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, "Segoe UI", "Inter", "Noto Sans", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, var(--bg-opacity));
+  color: #f4f4f5;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Docked under the camera: square top corners so it merges with the notch / screen edge. */
+.panel.camera {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Keeps the notch area (or menu bar strip) clear when docked. In free mode it's a drag handle. */
+.grip {
+  flex: 0 0 auto;
+  height: var(--top-inset);
+}
+.panel.free .grip {
+  height: 14px;
+  cursor: grab;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), transparent);
+}
+
+.viewport {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  padding: 0 22px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 36px), transparent 100%);
+}
+
+.track {
+  will-change: transform;
+  font-size: var(--font-size);
+  line-height: 1.42;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  padding-top: 10px;
+}
+.panel.mirror .track { scale: -1 1; }
+
+.track h2 {
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fb923c;
+  margin: 0 0 0.5em;
+}
+.track p { margin: 0 0 0.8em; }
+.track .cue { color: #71717a; font-style: italic; }
+.track .end { color: #52525b; text-align: center; font-size: 0.7em; padding: 0.5em 0; }
+
+.countdown {
+  position: absolute;
+  inset: var(--top-inset) 0 0 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--font-size) * 2.6);
+  font-weight: 700;
+  color: #fb923c;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.badge {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a1a1aa;
+  background: rgba(39, 39, 42, 0.9);
+  padding: 2px 8px;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.badge.show { opacity: 1; }
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: #fb923c;
+}
