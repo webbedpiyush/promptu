@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Permissions for the editor and prompter windows",
   "windows": ["main", "prompter"],
-  "permissions": ["core:default", "core:window:allow-start-dragging"]
+  "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-destroy"]
 }

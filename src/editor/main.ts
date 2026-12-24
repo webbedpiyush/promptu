@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { EV, type Command, type PrompterState, type ScriptPayload } from "../shared/events";
 import { countWords, formatDuration, WELCOME_SCRIPT } from "../shared/script";
 import { MOD_LABEL, SHORTCUTS } from "../shared/shortcuts";
@@ -200,6 +201,10 @@ $("new").addEventListener("click", () => void newScript().catch(report));
 $("open-folder").addEventListener("click", () => void invoke("open_scripts_folder").catch(report));
 deleteBtn.addEventListener("click", () => void deleteCurrent().catch(report));
 window.addEventListener("blur", () => void flushSave());
+// Save the last keystrokes before the window closes (and the app quits).
+await getCurrentWindow().onCloseRequested(async () => {
+  await flushSave();
+});
 
 // ---------- settings controls ----------
 
