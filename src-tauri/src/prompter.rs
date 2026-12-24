@@ -24,6 +24,9 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<WebviewWindow<R>>
         .skip_taskbar(true)
         .content_protected(true)
         .focused(false)
+        .focusable(false)
+        // Let the first click on the panel pause/play even when another app is active.
+        .accept_first_mouse(true)
         .visible(false)
         .build()?;
     Ok(window)

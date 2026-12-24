@@ -6,11 +6,15 @@ mod storage;
 use tauri::{Manager, WindowEvent};
 
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "macos")]
+    let builder = builder.plugin(tauri_nspanel::init());
+
+    builder
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             let window = prompter::create(app.handle())?;
-            platform::prepare_prompter(&window);
+            platform::init_prompter(&window)?;
             shortcuts::register(app)?;
             // The editor holds private notes too, so keep it out of captures as well.
             if let Some(main) = app.get_webview_window("main") {

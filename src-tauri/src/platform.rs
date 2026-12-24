@@ -23,15 +23,38 @@ pub struct ScreenInfo {
 #[cfg(target_os = "macos")]
 mod mac {
     use super::ScreenInfo;
-    use objc2_app_kit::{NSWindow, NSWindowCollectionBehavior};
+    use objc2_app_kit::{NSWindowCollectionBehavior, NSWindowStyleMask};
     use tauri::WebviewWindow;
+    use tauri_nspanel::{tauri_panel, WebviewWindowExt};
+
+    tauri_panel! {
+        panel!(PrompterPanel {
+            config: {
+                can_become_key_window: false,
+                can_become_main_window: false,
+                is_floating_panel: true,
+                hides_on_deactivate: false
+            }
+        })
+    }
+
+    /// Turn the prompter into a non-activating NSPanel: clicking it (to pause,
+    /// or to scroll) doesn't bring Promptu forward or take focus away from the
+    /// call or presentation app. Must run on the main thread.
+    pub fn make_panel(window: &WebviewWindow) -> tauri::Result<()> {
+        let panel = window.to_panel::<PrompterPanel>()?;
+        if let Err(err) = panel.add_style_mask(NSWindowStyleMask::NonactivatingPanel) {
+            eprintln!("Promptu: could not make the prompter non-activating: {err}");
+        }
+        Ok(())
+    }
 
     /// NSMainMenuWindowLevel (24) + 1: above the menu bar, so the panel can sit
     /// in the notch area, but below menus and the screen saver.
     const ABOVE_MENU_BAR: isize = 25;
 
-    fn ns_window(window: &WebviewWindow) -> Option<&NSWindow> {
-        let ptr = window.ns_window().ok()? as *mut NSWindow;
+    fn ns_window(window: &WebviewWindow) -> Option<&objc2_app_kit::NSWindow> {
+        let ptr = window.ns_window().ok()? as *mut objc2_app_kit::NSWindow;
         // SAFETY: Tauri returns the live NSWindow backing this webview window.
         unsafe { ptr.as_ref() }
     }
@@ -74,6 +97,14 @@ mod mac {
         });
         rx.recv().unwrap_or(ScreenInfo { capture_hiding_supported: true, ..Default::default() })
     }
+}
+
+/// One-time setup when the prompter window is created (main thread).
+pub fn init_prompter(window: &WebviewWindow) -> tauri::Result<()> {
+    #[cfg(target_os = "macos")]
+    mac::make_panel(window)?;
+    prepare_prompter(window);
+    Ok(())
 }
 
 pub fn prepare_prompter(window: &WebviewWindow) {
