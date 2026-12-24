@@ -1,5 +1,6 @@
 mod platform;
 mod prompter;
+mod shortcuts;
 mod storage;
 
 use tauri::Manager;
@@ -10,6 +11,7 @@ pub fn run() {
         .setup(|app| {
             let window = prompter::create(app.handle())?;
             platform::prepare_prompter(&window);
+            shortcuts::register(app)?;
             // The editor holds private notes too, so keep it out of captures as well.
             if let Some(main) = app.get_webview_window("main") {
                 let _ = main.set_content_protected(true);

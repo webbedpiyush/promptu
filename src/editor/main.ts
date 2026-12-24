@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { EV, type Command, type PrompterState, type ScriptPayload } from "../shared/events";
 import { countWords, formatDuration, WELCOME_SCRIPT } from "../shared/script";
+import { MOD_LABEL, SHORTCUTS } from "../shared/shortcuts";
 import { LIMITS, normalizeSettings, type Placement, type Settings } from "../shared/settings";
 
 interface ScriptMeta {
@@ -67,6 +68,11 @@ function command(cmd: Command) {
 await listen(EV.ready, () => {
   sendSettings();
   sendScript();
+});
+
+await listen<boolean>(EV.visibility, (e) => {
+  prompterVisible = e.payload;
+  showBtn.textContent = prompterVisible ? "Hide prompter" : "Show prompter";
 });
 
 await listen<PrompterState>(EV.state, (e) => {
@@ -279,8 +285,21 @@ $("restart").addEventListener("click", () => command("restart"));
 
 // ---------- start ----------
 
+function renderShortcuts() {
+  const dl = $<HTMLDListElement>("keys");
+  dl.innerHTML = "";
+  for (const s of SHORTCUTS) {
+    const dt = document.createElement("dt");
+    dt.textContent = `${MOD_LABEL}${s.key}`;
+    const dd = document.createElement("dd");
+    dd.textContent = s.action;
+    dl.append(dt, dd);
+  }
+}
+
 async function init() {
   syncControls();
+  renderShortcuts();
 
   const info = await invoke<ScreenInfo>("screen_info");
   if (!info.captureHidingSupported) {

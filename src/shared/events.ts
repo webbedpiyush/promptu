@@ -12,6 +12,8 @@ export const EV = {
   state: "promptu:state",
   /** prompter → editor: the prompter page loaded and wants script + settings. */
   ready: "promptu:ready",
+  /** Rust → editor: the prompter was shown or hidden with a shortcut. */
+  visibility: "promptu:visibility",
 } as const;
 
 export type Command =
