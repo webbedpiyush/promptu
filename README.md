@@ -6,7 +6,16 @@ Your script sits in a small panel right under your camera, so you keep eye conta
 The people on your call or in your recording don't see it: the panel is left out of screen sharing,
 screenshots and recordings wherever the operating system allows it.
 
-> Status: v0.1, early development.
+> Status: v0.1, early development. See the [roadmap](#roadmap) and [CHANGELOG.md](CHANGELOG.md).
+
+## Download
+
+Installers for macOS (Apple Silicon and Intel), Windows and Linux are attached to each
+[release](https://github.com/webbedpiyush/promptu/releases). They are not code-signed yet:
+
+- **macOS:** if Promptu "is damaged" or "can't be opened", right-click the app and choose **Open**,
+  or run `xattr -cr /Applications/Promptu.app`.
+- **Windows:** SmartScreen may warn about an unknown publisher: **More info → Run anyway**.
 
 ## Why
 
@@ -27,6 +36,10 @@ Promptu is built to work on all three.
 - **Scripts are Markdown files** in `Documents/Promptu`. Edit them in any app, sync the folder however you like.
   Deleted scripts go to `Documents/Promptu/.trash`.
 - **Global shortcuts** that work while Zoom, Meet or Keynote is in front.
+- **Doesn't steal focus.** On macOS the panel is a non-activating panel: clicking it to pause
+  doesn't pull you out of the call app.
+- **Menu bar / tray icon** with Play / Pause, Back to the Top, Show / Hide Prompter and Quit.
+- A floating panel remembers where you dragged it.
 - Text size, width, height, background opacity, mirror mode, click-through.
 
 ### Shortcuts
@@ -58,11 +71,20 @@ Needs [Rust](https://rustup.rs), [Bun](https://bun.sh) and the
 bun install
 bun run tauri dev      # run the app with hot reload
 bun run typecheck      # TypeScript
+bun run test           # script parsing and settings tests
 cd src-tauri && cargo test
 bun run tauri build    # installers in src-tauri/target/release/bundle
 ```
 
 GitHub Actions builds macOS, Windows and Linux installers on every push (`.github/workflows/build.yml`).
+
+### Releasing
+
+1. Bump the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`,
+   and add the changes to `CHANGELOG.md`.
+2. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`.
+3. `.github/workflows/release.yml` builds every installer and attaches them to a **draft** release.
+   Check it on GitHub, then publish it.
 
 ### Layout
 
@@ -72,17 +94,42 @@ prompter.html, src/prompter/ the prompter panel and its scrolling
 src/shared/                 settings, event names, script parsing, shortcut labels
 src-tauri/src/
   prompter.rs               creates the panel, docking, capture hiding, click-through
-  platform.rs               macOS: above the menu bar, notch size
+  platform.rs               macOS: non-activating panel, above the menu bar, notch size
   storage.rs                scripts as .md files, settings JSON
   shortcuts.rs              global shortcuts
+  tray.rs                   menu bar / tray icon
 tools/captest/              check whether a capture-hidden window is really hidden
 ```
 
 ## Roadmap
 
-- Voice-follow: scroll as you speak, with on-device speech recognition on every OS
-- Phone remote over the local network
-- A built-in "share check" that captures the screen and shows whether the prompter is visible
+Planned by version, not by date. Each version ships when it works on all three OSes.
+
+### v0.1 — the core prompter (now)
+- [x] Panel under the camera / in the notch, or floating
+- [x] Hidden from screen capture on Windows and macOS
+- [x] Words-per-minute scrolling, countdown, cues, mirror mode
+- [x] Markdown scripts in a folder, autosave
+- [x] Global shortcuts, menu bar / tray icon
+- [x] CI builds and draft releases for macOS, Windows and Linux
+
+### v0.2 — prove it's invisible
+- [ ] Test hiding on real calls (Zoom, Meet, Teams, OBS, QuickTime) on macOS and Windows; publish the results in `tools/captest`
+- [ ] Built-in **share check**: capture the screen and show whether the prompter is visible
+- [ ] Choose which screen the panel docks to on multi-monitor setups
+- [ ] First public release (`v0.1.0` tag) and a landing page
+
+### v0.3 — voice-follow
+- [ ] Scroll as you speak, with on-device speech recognition on every OS (whisper.cpp or similar)
+- [ ] Keep the place when you skip a line, repeat yourself, or say "uh"
+
+### v0.4 — remote control
+- [ ] Phone remote over the local network: play / pause / speed, and edit the script live
+
+### v1.0 — ready for everyone
+- [ ] Code-signed and notarized macOS builds, signed Windows builds
+- [ ] Auto-update
+- [ ] Linux: Wayland compositors that support hiding (Hyprland `no_screen_share`, others as they add it)
 
 ## Background
 
