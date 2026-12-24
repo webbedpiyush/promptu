@@ -8,7 +8,7 @@ use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut,
 use crate::prompter;
 
 /// Must match EV.command / EV.visibility in src/shared/events.ts.
-const COMMAND_EVENT: &str = "promptu:command";
+pub const COMMAND_EVENT: &str = "promptu:command";
 const VISIBILITY_EVENT: &str = "promptu:visibility";
 
 enum Action {
@@ -30,7 +30,7 @@ fn shortcut(code: Code) -> Shortcut {
     Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), code)
 }
 
-fn toggle_prompter(app: &AppHandle) {
+pub fn toggle_prompter(app: &AppHandle) {
     let Some(window) = app.get_webview_window(prompter::LABEL) else { return };
     let visible = !window.is_visible().unwrap_or(false);
     if prompter::set_prompter_visible(app.clone(), visible).is_ok() {
