@@ -34,7 +34,12 @@ function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
-function renderScript(text: string) {
+let currentScriptId: string | null | undefined;
+
+function renderScript(text: string, id: string | null) {
+  // Editing the script that is on screen keeps the reading position (and playback).
+  const sameScript = id !== null && id === currentScriptId;
+  currentScriptId = id;
   const blocks = parseScript(text);
   words = countWords(text);
   track.innerHTML =
@@ -45,6 +50,10 @@ function renderScript(text: string) {
           : `<p>${b.parts.map((p) => (p.cue ? `<span class="cue">${escapeHtml(p.text)}</span>` : escapeHtml(p.text))).join("")}</p>`,
       )
       .join("") + `<div class="end">— end —</div>`;
+  if (sameScript) {
+    setOffset(offset);
+    return;
+  }
   stop();
   finished = false;
   setOffset(0);
@@ -261,10 +270,10 @@ window.addEventListener("keydown", (e) => {
 
 // ---------- wiring ----------
 
-await listen<ScriptPayload>(EV.script, (e) => renderScript(e.payload.text));
+await listen<ScriptPayload>(EV.script, (e) => renderScript(e.payload.text, e.payload.id));
 await listen<Settings>(EV.settings, (e) => void applySettings(normalizeSettings(e.payload)));
 await listen<Command>(EV.command, (e) => run(e.payload));
 
-renderScript(WELCOME_SCRIPT);
+renderScript(WELCOME_SCRIPT, null);
 await applySettings(settings);
 await emit(EV.ready);

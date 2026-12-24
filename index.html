@@ -7,7 +7,82 @@
     <link rel="stylesheet" href="/src/editor/editor.css" />
   </head>
   <body>
-    <div id="app"><h1>Promptu</h1></div>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Promptu</span>
+          <button id="new" class="icon-btn" title="New script" aria-label="New script">+</button>
+        </header>
+        <ul id="list" class="list" aria-label="Scripts"></ul>
+        <button id="open-folder" class="link-btn">Open scripts folder</button>
+      </aside>
+
+      <main class="editor">
+        <input id="title" class="title" placeholder="Untitled" spellcheck="false" aria-label="Script title" />
+        <textarea id="body" class="body" placeholder="Write or paste your script here…" aria-label="Script"></textarea>
+        <footer class="meta">
+          <span id="stats">0 words · 0:00</span>
+          <span id="saved" class="saved"></span>
+          <span class="spacer"></span>
+          <button id="delete" class="link-btn danger">Delete</button>
+        </footer>
+      </main>
+
+      <aside class="controls">
+        <section class="transport">
+          <button id="show" class="btn">Hide prompter</button>
+          <div class="row">
+            <button id="restart" class="btn ghost" title="Back to the top">↺ Top</button>
+            <button id="play" class="btn primary">Play</button>
+          </div>
+          <div class="progress"><div id="progress" class="progress-fill"></div></div>
+        </section>
+
+        <section class="group">
+          <label class="field">
+            <span>Speed <output id="speedWpm-out"></output></span>
+            <input id="speedWpm" type="range" />
+          </label>
+          <label class="field">
+            <span>Text size <output id="fontSize-out"></output></span>
+            <input id="fontSize" type="range" />
+          </label>
+          <label class="field">
+            <span>Width <output id="width-out"></output></span>
+            <input id="width" type="range" />
+          </label>
+          <label class="field">
+            <span>Height <output id="height-out"></output></span>
+            <input id="height" type="range" />
+          </label>
+          <label class="field">
+            <span>Background <output id="opacity-out"></output></span>
+            <input id="opacity" type="range" />
+          </label>
+          <label class="field">
+            <span>Countdown <output id="countdown-out"></output></span>
+            <input id="countdown" type="range" />
+          </label>
+        </section>
+
+        <section class="group">
+          <div class="segmented" role="radiogroup" aria-label="Placement">
+            <button data-placement="camera" role="radio">Under camera</button>
+            <button data-placement="free" role="radio">Floating</button>
+          </div>
+          <label class="toggle"><input id="hideFromCapture" type="checkbox" /> Hide from screen sharing</label>
+          <p id="capture-note" class="note" hidden></p>
+          <label class="toggle"><input id="clickThrough" type="checkbox" /> Click-through panel</label>
+          <label class="toggle"><input id="mirror" type="checkbox" /> Mirror text</label>
+        </section>
+
+        <section class="group keys">
+          <h3>Shortcuts <small>(work in any app)</small></h3>
+          <dl id="keys"></dl>
+        </section>
+      </aside>
+    </div>
     <script type="module" src="/src/editor/main.ts"></script>
   </body>
 </html>

@@ -25,6 +25,8 @@ export type Command =
   | "forward";
 
 export interface ScriptPayload {
+  /** The script's file name; the prompter keeps its place while the same script is edited. */
+  id: string | null;
   title: string;
   text: string;
 }
