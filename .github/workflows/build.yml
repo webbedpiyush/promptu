@@ -38,6 +38,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - run: bun run test
       - name: Rust tests
         working-directory: src-tauri
         run: cargo test
