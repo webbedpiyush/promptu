@@ -6,7 +6,7 @@ Your script sits in a small panel right under your camera, so you keep eye conta
 The people on your call or in your recording don't see it: the panel is left out of screen sharing,
 screenshots and recordings wherever the operating system allows it.
 
-**Website: [webbedpiyush.github.io/promptu](https://webbedpiyush.github.io/promptu/)**
+**Website: [promptu.piyushtiwari.engineer](https://promptu.piyushtiwari.engineer/)**
 
 > Status: v0.1, early development. See the [roadmap](#roadmap) and [CHANGELOG.md](CHANGELOG.md).
 

@@ -1,6 +1,6 @@
 name: Landing page
 
-# Publishes site/ to GitHub Pages: https://webbedpiyush.github.io/promptu/
+# Publishes site/ to GitHub Pages: https://promptu.piyushtiwari.engineer/
 on:
   push:
     branches: [main]
