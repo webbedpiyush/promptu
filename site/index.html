@@ -28,8 +28,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Promptu",
+    "description": "An invisible teleprompter that sits under your camera and stays out of screen sharing.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "url": "https://webbedpiyush.github.io/promptu/",
+    "downloadUrl": "https://github.com/webbedpiyush/promptu/releases",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="Promptu home">
@@ -49,9 +64,9 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- ================= HERO ================= -->
-    <section class="hero">
+    <section class="hero" id="top">
       <div class="hero-sky" aria-hidden="true"></div>
 
       <!-- floating fragments of the app -->
@@ -73,7 +88,7 @@
         <h1 class="serif rise" style="--delay: .05s">Read your script.<br />Keep eye contact.</h1>
         <p class="lede rise" style="--delay: .12s">
           Promptu hangs your notes right under your camera, so you look at people while you read.
-          When you share your screen, it isn't there.
+          When you share your screen, it isn’t there.
         </p>
 
         <div class="hero-cta rise" style="--delay: .18s">
@@ -97,9 +112,9 @@
         <div class="canvas canvas-dusk grain rise" style="--delay: .26s">
           <div class="demo" id="demo" data-view="you">
             <div class="demo-top">
-              <div class="seg" role="radiogroup" aria-label="Point of view">
-                <button role="radio" aria-checked="true" data-view="you">Your screen</button>
-                <button role="radio" aria-checked="false" data-view="them">What they see</button>
+              <div class="seg" role="group" aria-label="Point of view">
+                <button type="button" aria-pressed="true" data-view="you">Your screen</button>
+                <button type="button" aria-pressed="false" data-view="them">What they see</button>
               </div>
             </div>
 
@@ -110,7 +125,7 @@
                 <div class="call">
                   <div class="call-top">
                     <span class="rec"></span> Weekly product review
-                    <span class="call-time" id="call-time">12:04</span>
+                    <span class="call-time tnum" id="call-time">12:04</span>
                   </div>
                   <div class="tiles">
                     <div class="tile t1"><span class="avatar">MJ</span><span class="name">Maya</span></div>
@@ -125,18 +140,18 @@
                   </div>
                 </div>
 
-                <div class="prompter" id="prompter" aria-label="A Promptu panel scrolling a script">
+                <div class="prompter" id="prompter">
                   <div class="p-viewport">
                     <div class="p-track" id="track">
-                      <h4>Intro</h4>
+                      <p class="sec">Intro</p>
                       <p>Thanks for joining, everyone. Quick update on the launch before we dig into the numbers.</p>
                       <p><span class="cue">[smile, slow down]</span> Signups are up thirty percent since we shipped the new onboarding.</p>
-                      <h4>The ask</h4>
-                      <p>I'd like two more weeks to polish the Windows build before we announce it.</p>
-                      <p><span class="cue">(share the roadmap)</span> Here's what that buys us, step by step.</p>
-                      <h4>Wrap up</h4>
+                      <p class="sec">The ask</p>
+                      <p>I’d like two more weeks to polish the Windows build before we announce it.</p>
+                      <p><span class="cue">(share the roadmap)</span> Here’s what that buys us, step by step.</p>
+                      <p class="sec">Wrap up</p>
                       <p>Questions now, or ping me after. Thanks, all.</p>
-                      <p class="end">— end —</p>
+                      <p class="end" aria-hidden="true">— end —</p>
                     </div>
                   </div>
                   <div class="p-bar"><div class="p-fill" id="pfill"></div></div>
@@ -148,7 +163,7 @@
             </div>
 
             <div class="demo-controls">
-              <button class="ctl" id="demo-play" aria-pressed="true">
+              <button type="button" class="ctl" id="demo-play" aria-pressed="true">
                 <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.8" height="10" rx="1" fill="currentColor"/><rect x="9.2" y="3" width="2.8" height="10" rx="1" fill="currentColor"/></svg>
                 <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5-8-5Z" fill="currentColor"/></svg>
                 <span>Pause</span>
@@ -156,7 +171,7 @@
               <label class="ctl speed">
                 <span>Speed</span>
                 <input type="range" id="demo-speed" min="80" max="260" step="10" value="150" aria-label="Reading speed" />
-                <output id="demo-speed-out" class="mono">150 wpm</output>
+                <output id="demo-speed-out" class="mono tnum">150 wpm</output>
               </label>
             </div>
           </div>
@@ -167,7 +182,7 @@
     <!-- ================= STATS + STRIP ================= -->
     <section class="proof">
       <div class="wrap">
-        <h2 class="serif center reveal">Built for the moment you<br />hit "Share screen".</h2>
+        <h2 class="serif center reveal">Built for the moment you <br />hit “Share screen”.</h2>
         <div class="stats reveal">
           <div class="stat">
             <span class="stat-ic">
@@ -198,7 +213,7 @@
     <!-- ================= PROBLEM ================= -->
     <section class="section tint" id="problem">
       <div class="wrap">
-        <h2 class="serif center reveal">Reading off a notes window?<br />Everyone can tell.</h2>
+        <h2 class="serif center reveal">Reading off a notes window? <br />Everyone can tell.</h2>
         <p class="sub center reveal">Your eyes drift away from the lens, and the moment you share your screen, your notes are on it too.</p>
 
         <div class="problem reveal">
@@ -213,7 +228,7 @@
               <div class="pwin slides"><div class="pwin-bar"><i></i><i></i><i></i><span>Q4 review</span></div></div>
               <span class="callout callout-bad">In your screen share</span>
             </div>
-            <figcaption>Notes sit far from the camera, and they're in your screen share.</figcaption>
+            <figcaption>Notes sit far from the camera, and they’re in your screen share.</figcaption>
           </figure>
 
           <figure class="pcard">
@@ -277,7 +292,7 @@
                 <div class="me-title serif">Launch video</div>
                 <p><span class="mono acc"># Intro</span></p>
                 <p>Hi there. In the next two minutes…</p>
-                <p><span class="cue">[smile]</span> Here's the problem.</p>
+                <p><span class="cue">[smile]</span> Here’s the problem.</p>
                 <div class="me-foot mono">120 words · 0:48 at 150 wpm</div>
               </div>
             </div>
@@ -290,13 +305,13 @@
               <div class="mini-screen">
                 <div class="ms-notch"><span></span></div>
                 <div class="ms-panel">
-                  <span class="mono acc">INTRO</span>
+                  <span class="mono sec">Intro</span>
                   <p>Thanks for joining, everyone. Quick update on the launch…</p>
                 </div>
               </div>
             </div>
             <h3><span class="num">2</span>It hangs under your camera</h3>
-            <p>The panel docks at the top centre and blends into a MacBook's notch. Or let it float, and drag it anywhere.</p>
+            <p>The panel docks at the top centre and blends into a MacBook’s notch. Or let it float, and drag it anywhere.</p>
           </article>
 
           <article class="step reveal">
@@ -313,12 +328,12 @@
           <article class="step reveal">
             <div class="step-art art-lilac">
               <div class="share-art">
-                <div class="sa-head"><span class="dot-live"></span> You're sharing your screen</div>
+                <div class="sa-head"><span class="dot-live"></span> You’re sharing your screen</div>
                 <div class="sa-screen"><div class="sa-notch"></div><div class="sa-win"></div></div>
                 <div class="sa-foot">Prompter: <b>not visible</b></div>
               </div>
             </div>
-            <h3><span class="num">4</span>Share your screen. It isn't there.</h3>
+            <h3><span class="num">4</span>Share your screen. It isn’t there.</h3>
             <p>Promptu asks the OS to leave its windows out of shares, screenshots and recordings. You see your notes; they see you.</p>
           </article>
         </div>
@@ -328,19 +343,19 @@
     <!-- ================= INVISIBLE (dark band) ================= -->
     <section class="band" id="invisible">
       <div class="wrap">
-        <h2 class="serif center reveal">You see your notes.<br /><span class="dim">They see</span> <s>your notes</s> you.</h2>
+        <h2 class="serif center reveal">You see your notes.<br /><span class="dim">They see</span> <s aria-hidden="true">your notes</s> you.</h2>
         <div class="center reveal">
-          <div class="seg seg-dark" role="radiogroup" aria-label="Compare views" id="band-seg">
-            <button role="radio" aria-checked="true" data-band="you">Your screen</button>
-            <button role="radio" aria-checked="false" data-band="them">In the share</button>
+          <div class="seg seg-dark" role="group" aria-label="Compare views" id="band-seg">
+            <button type="button" aria-pressed="true" data-band="you">Your screen</button>
+            <button type="button" aria-pressed="false" data-band="them">In the share</button>
           </div>
         </div>
         <div class="band-stage reveal" id="band-stage" data-band="you">
           <div class="bs-screen">
             <div class="bs-notch"></div>
             <div class="bs-panel">
-              <span class="mono acc">THE ASK</span>
-              <p>I'd like two more weeks to polish the Windows build…</p>
+              <span class="mono sec">The ask</span>
+              <p>I’d like two more weeks to polish the Windows build…</p>
             </div>
             <div class="bs-slide">
               <div class="bs-slide-bar"><i></i><i></i><i></i><span>Roadmap · Q1</span></div>
@@ -355,7 +370,7 @@
         <ul class="band-notes reveal">
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows: <code>WDA_EXCLUDEFROMCAPTURE</code></li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>macOS: left out of window sharing</li>
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Clicking it doesn't steal focus from your call</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Clicking it doesn’t steal focus from your call</li>
         </ul>
       </div>
     </section>
@@ -364,7 +379,7 @@
     <section class="section">
       <div class="wrap">
         <div class="split-head">
-          <h2 class="serif reveal">A calm editor for<br />what you're about to say</h2>
+          <h2 class="serif reveal">A calm editor for<br />what you’re about to say</h2>
           <p class="reveal">Write on the left, tune the panel on the right: speed, text size, width, height, background, countdown, mirror mode and click-through. It tells you how long the script takes to read.</p>
         </div>
         <div class="canvas canvas-sage grain reveal">
@@ -372,7 +387,7 @@
         </div>
         <div class="trio">
           <div class="reveal"><h3 class="serif">Scrolls at your pace</h3><p>Words per minute, a progress bar, click to pause, scroll to move by hand.</p></div>
-          <div class="reveal"><h3 class="serif">Cues stay out of the timing</h3><p><code>[brackets]</code> and <code>(parentheses)</code> show dimmed and aren't counted as words.</p></div>
+          <div class="reveal"><h3 class="serif">Cues stay out of the timing</h3><p><code>[brackets]</code> and <code>(parentheses)</code> show dimmed and aren’t counted as words.</p></div>
           <div class="reveal"><h3 class="serif">Menu bar and tray</h3><p>Play, pause, back to the top, show or hide, without opening the editor.</p></div>
         </div>
       </div>
@@ -398,7 +413,7 @@
           </article>
           <article class="plat reveal">
             <div class="plat-head"><h3 class="serif">Linux</h3><span class="state warn">Workaround</span></div>
-            <p>Linux has no standard way to hide a window yet. Share one window instead of the whole screen, or keep the prompter on a screen you don't share. Hyprland: add a <code>no_screen_share</code> rule.</p>
+            <p>Linux has no standard way to hide a window yet. Share one window instead of the whole screen, or keep the prompter on a screen you don’t share. Hyprland: add a <code>no_screen_share</code> rule.</p>
             <div class="plat-foot mono">.deb · .rpm · AppImage</div>
           </article>
         </div>
@@ -420,7 +435,7 @@
           <p class="small">Ctrl + Alt on Windows and Linux.</p>
         </div>
         <div class="reveal">
-          <h2 class="serif">What's next</h2>
+          <h2 class="serif">What’s next</h2>
           <ol class="roadmap">
             <li><span class="mono">v0.2</span><div><b>Share check</b>Captures your screen and shows whether the prompter can be seen.</div></li>
             <li><span class="mono">v0.3</span><div><b>Voice-follow</b>Scrolls as you speak, with speech recognition on your own computer.</div></li>
@@ -438,7 +453,7 @@
         <div class="faq reveal">
           <details open>
             <summary>Can people on my call really not see it?</summary>
-            <p>On Windows 10 (2004+) and 11, the panel is excluded from capture, so Zoom, Teams, Meet and OBS don't see it. On macOS it's hidden from many capture apps, but reports differ for ScreenCaptureKit on macOS 15+. Do a quick test share before an important call. On Linux it isn't hidden yet; see the workarounds above.</p>
+            <p>On Windows 10 (2004+) and 11, the panel is excluded from capture, so Zoom, Teams, Meet and OBS don’t see it. On macOS it’s hidden from many capture apps, but reports differ for ScreenCaptureKit on macOS 15+. Do a quick test share before an important call. On Linux it isn’t hidden yet; see the workarounds above.</p>
           </details>
           <details>
             <summary>Is it really free?</summary>
@@ -453,8 +468,8 @@
             <p>As Markdown files in <code>Documents/Promptu</code> on your computer. Nothing is uploaded anywhere, and deleted scripts go to a <code>.trash</code> folder.</p>
           </details>
           <details>
-            <summary>macOS says the app "is damaged" or "can't be opened".</summary>
-            <p>The builds aren't code-signed yet. Right-click the app and choose <b>Open</b>, or run <code>xattr -cr /Applications/Promptu.app</code>. On Windows, SmartScreen may warn about an unknown publisher: choose <b>More info → Run anyway</b>.</p>
+            <summary>macOS says the app “is damaged” or “can’t be opened”.</summary>
+            <p>The builds aren’t code-signed yet. Right-click the app and choose <b>Open</b>, or run <code>xattr -cr /Applications/Promptu.app</code>. On Windows, SmartScreen may warn about an unknown publisher: choose <b>More info → Run anyway</b>.</p>
           </details>
           <details>
             <summary>Does it scroll by following my voice?</summary>
@@ -481,7 +496,7 @@
               <a class="dl" data-os="win" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener"><b>Windows</b><span>10 (2004+) · 11</span></a>
               <a class="dl" data-os="linux" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener"><b>Linux</b><span>.deb · .rpm · AppImage</span></a>
             </div>
-            <p class="fine">Early release (v0.1). Builds aren't code-signed yet. <a href="https://github.com/webbedpiyush/promptu#develop" target="_blank" rel="noopener">Build from source</a></p>
+            <p class="fine">Early release (v0.1). Builds aren’t code-signed yet. <a href="https://github.com/webbedpiyush/promptu#develop" target="_blank" rel="noopener">Build from source</a></p>
           </div>
         </div>
       </div>
@@ -492,7 +507,7 @@
     <div class="wrap footer-inner">
       <a class="brand" href="#top"><img src="favicon.svg" alt="" width="20" height="20" /><span class="serif">Promptu</span></a>
       <p>The invisible teleprompter. Open source under the MIT licence.</p>
-      <nav>
+      <nav aria-label="Footer">
         <a href="https://github.com/webbedpiyush/promptu" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/webbedpiyush/promptu/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
         <a href="https://github.com/webbedpiyush/promptu/issues" target="_blank" rel="noopener">Report a bug</a>
