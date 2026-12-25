@@ -8,6 +8,16 @@ screenshots and recordings wherever the operating system allows it.
 
 > Status: v0.1, early development. See the [roadmap](#roadmap) and [CHANGELOG.md](CHANGELOG.md).
 
+<p align="center">
+  <img src="docs/screenshots/editor.png" alt="The Promptu editor: a list of scripts, the script being edited, and playback and panel settings" width="880">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/prompter.png" alt="The prompter panel scrolling a script, with a cue in square brackets shown dimmed" width="560">
+  <br>
+  <sub>The prompter panel while it scrolls. It hangs under the camera, and screen sharing doesn't see it<br>(these screenshots were taken with <b>Hide from screen sharing</b> turned off).</sub>
+</p>
+
 ## Download
 
 Installers for macOS (Apple Silicon and Intel), Windows and Linux are attached to each
