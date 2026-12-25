@@ -5,6 +5,7 @@ All notable changes to Promptu. Versions follow [Semantic Versioning](https://se
 ## [Unreleased]
 
 ### Added
+- A landing page (`site/`), published to GitHub Pages.
 - Menu bar / tray icon: Open Promptu, Play / Pause, Back to the Top, Show / Hide Prompter, Quit.
 - MIT licence.
 - Draft GitHub Releases with installers for macOS (Apple Silicon and Intel), Windows and Linux when a version tag is pushed.

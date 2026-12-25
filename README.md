@@ -6,6 +6,8 @@ Your script sits in a small panel right under your camera, so you keep eye conta
 The people on your call or in your recording don't see it: the panel is left out of screen sharing,
 screenshots and recordings wherever the operating system allows it.
 
+**Website: [webbedpiyush.github.io/promptu](https://webbedpiyush.github.io/promptu/)**
+
 > Status: v0.1, early development. See the [roadmap](#roadmap) and [CHANGELOG.md](CHANGELOG.md).
 
 <p align="center">
@@ -87,6 +89,9 @@ bun run tauri build    # installers in src-tauri/target/release/bundle
 ```
 
 GitHub Actions builds macOS, Windows and Linux installers on every push (`.github/workflows/build.yml`).
+
+The landing page is plain HTML, CSS and JS in `site/`. Preview it with `cd site && python3 -m http.server`;
+`.github/workflows/pages.yml` publishes it to GitHub Pages when `site/` changes on `main`.
 
 ### Releasing
 
