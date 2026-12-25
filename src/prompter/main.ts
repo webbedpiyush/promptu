@@ -27,6 +27,9 @@ let finished = false;
 let lastFrame = 0;
 let countdownTimer: number | undefined;
 let lastLayoutKey = "";
+/** False until the editor sends the saved settings: until then our speed is only the default,
+ *  and reporting it would overwrite the user's saved speed in the editor. */
+let settingsReceived = false;
 
 // ---------- rendering ----------
 
@@ -85,6 +88,7 @@ function setOffset(px: number) {
 // ---------- playback ----------
 
 function sendState() {
+  if (!settingsReceived) return;
   const state: PrompterState = {
     playing,
     countingDown,
@@ -95,11 +99,18 @@ function sendState() {
   void emit(EV.state, state);
 }
 
+let lastStateSent = 0;
+
 function frame(now: number) {
   if (!playing) return;
   const dt = Math.min(0.1, (now - lastFrame) / 1000);
   lastFrame = now;
   setOffset(offset + pxPerSecond() * dt);
+  // Keep the editor's progress bar moving, without flooding it with events.
+  if (now - lastStateSent > 500) {
+    lastStateSent = now;
+    sendState();
+  }
   if (offset >= maxOffset()) {
     finished = true;
     stop();
@@ -271,7 +282,12 @@ window.addEventListener("keydown", (e) => {
 // ---------- wiring ----------
 
 await listen<ScriptPayload>(EV.script, (e) => renderScript(e.payload.text, e.payload.id));
-await listen<Settings>(EV.settings, (e) => void applySettings(normalizeSettings(e.payload)));
+await listen<Settings>(EV.settings, (e) => {
+  const first = !settingsReceived;
+  settingsReceived = true;
+  void applySettings(normalizeSettings(e.payload));
+  if (first) sendState();
+});
 await listen<Command>(EV.command, (e) => run(e.payload));
 
 renderScript(WELCOME_SCRIPT, null);

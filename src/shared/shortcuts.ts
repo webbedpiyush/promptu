@@ -1,8 +1,9 @@
 /** Labels for the global shortcuts registered in src-tauri/src/shortcuts.rs. */
 
-const isMac = navigator.userAgent.includes("Mac");
+export const IS_MAC = navigator.userAgent.includes("Mac");
 
-export const MOD_LABEL = isMac ? "⌃⌥" : "Ctrl+Alt+";
+/** The modifier keys, one label per key. */
+export const MOD_KEYS = IS_MAC ? ["⌃", "⌥"] : ["Ctrl", "Alt"];
 
 export const SHORTCUTS: { key: string; action: string }[] = [
   { key: "Space", action: "Play / pause" },

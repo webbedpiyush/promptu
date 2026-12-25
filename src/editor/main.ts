@@ -3,7 +3,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { EV, type Command, type PrompterState, type ScriptPayload } from "../shared/events";
 import { countWords, formatDuration, WELCOME_SCRIPT } from "../shared/script";
-import { MOD_LABEL, SHORTCUTS } from "../shared/shortcuts";
+import { IS_MAC, MOD_KEYS, SHORTCUTS } from "../shared/shortcuts";
 import { LIMITS, normalizeSettings, type Placement, type Settings } from "../shared/settings";
 
 interface ScriptMeta {
@@ -29,6 +29,12 @@ const showBtn = $<HTMLButtonElement>("show");
 const playBtn = $<HTMLButtonElement>("play");
 const progressEl = $<HTMLDivElement>("progress");
 const captureNote = $<HTMLParagraphElement>("capture-note");
+const playLabel = $<HTMLSpanElement>("play-label");
+const showLabel = $<HTMLSpanElement>("show-label");
+const progressOut = $<HTMLOutputElement>("progress-out");
+
+// macOS: the title bar overlays the window, so leave room for the traffic lights.
+document.documentElement.classList.toggle("mac", IS_MAC);
 
 let settings: Settings = normalizeSettings(await invoke("load_settings"));
 let scripts: ScriptMeta[] = [];
@@ -47,6 +53,7 @@ function debounce<A extends unknown[]>(fn: (...args: A) => void, ms: number) {
 
 function report(err: unknown) {
   console.error(err);
+  savedEl.classList.add("error");
   savedEl.textContent = `Error: ${String(err)}`;
 }
 
@@ -73,13 +80,16 @@ await listen(EV.ready, () => {
 
 await listen<boolean>(EV.visibility, (e) => {
   prompterVisible = e.payload;
-  showBtn.textContent = prompterVisible ? "Hide prompter" : "Show prompter";
+  showLabel.textContent = prompterVisible ? "Hide prompter" : "Show prompter";
 });
 
 await listen<PrompterState>(EV.state, (e) => {
   const s = e.payload;
-  playBtn.textContent = s.countingDown ? "Starting…" : s.playing ? "Pause" : s.finished ? "Play again" : "Play";
-  progressEl.style.width = `${Math.round(s.progress * 100)}%`;
+  playLabel.textContent = s.countingDown ? "Starting…" : s.playing ? "Pause" : s.finished ? "Play again" : "Play";
+  playBtn.dataset.state = s.countingDown ? "counting" : s.playing ? "playing" : "idle";
+  const pct = `${Math.round(s.progress * 100)}%`;
+  progressEl.style.width = pct;
+  progressOut.textContent = pct;
   if (s.speedWpm !== settings.speedWpm) {
     // Speed changed with a shortcut on the prompter: reflect and remember it.
     settings.speedWpm = s.speedWpm;
@@ -91,11 +101,29 @@ await listen<PrompterState>(EV.state, (e) => {
 
 // ---------- scripts ----------
 
+/** "Just now", "5 min ago", "Yesterday", "3 Dec". */
+function relativeTime(ms: number): string {
+  if (!ms) return "";
+  const mins = Math.round((Date.now() - ms) / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours} h ago`;
+  if (hours < 48) return "Yesterday";
+  return new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+
 function renderList() {
   listEl.innerHTML = "";
   for (const s of scripts) {
     const li = document.createElement("li");
-    li.textContent = s.title;
+    const t = document.createElement("span");
+    t.className = "t";
+    t.textContent = s.title;
+    const d = document.createElement("span");
+    d.className = "d";
+    d.textContent = relativeTime(s.modified);
+    li.append(t, d);
     li.title = s.title;
     li.classList.toggle("active", s.id === currentId);
     li.addEventListener("click", () => void openScript(s.id));
@@ -119,6 +147,7 @@ async function openScript(id: string) {
   bodyEl.value = await invoke<string>("read_script", { id });
   titleEl.value = meta?.title ?? id.replace(/\.md$/, "");
   currentId = id;
+  savedEl.classList.remove("error");
   savedEl.textContent = "";
   renderList();
   updateStats();
@@ -137,6 +166,7 @@ async function save() {
     });
     const renamed = meta.id !== currentId;
     currentId = meta.id;
+    savedEl.classList.remove("error");
     savedEl.textContent = "Saved";
     if (renamed) await refreshList();
   } catch (err) {
@@ -230,6 +260,8 @@ function syncControls() {
   for (const key of RANGE_KEYS) {
     const input = $<HTMLInputElement>(key);
     input.value = String(settings[key]);
+    const { min, max } = LIMITS[key];
+    input.style.setProperty("--fill", `${((settings[key] - min) / (max - min)) * 100}%`);
     $<HTMLOutputElement>(`${key}-out`).textContent = formatValue(key, settings[key]);
   }
   for (const key of ["hideFromCapture", "clickThrough", "mirror"] as const) {
@@ -280,7 +312,7 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-placement]
 
 async function setPrompterVisible(visible: boolean) {
   prompterVisible = visible;
-  showBtn.textContent = visible ? "Hide prompter" : "Show prompter";
+  showLabel.textContent = visible ? "Hide prompter" : "Show prompter";
   await invoke("set_prompter_visible", { visible });
 }
 
@@ -295,7 +327,12 @@ function renderShortcuts() {
   dl.innerHTML = "";
   for (const s of SHORTCUTS) {
     const dt = document.createElement("dt");
-    dt.textContent = `${MOD_LABEL}${s.key}`;
+    const keys = [...MOD_KEYS, ...s.key.split(" / ")];
+    for (const k of keys) {
+      const kbd = document.createElement("kbd");
+      kbd.textContent = k;
+      dt.append(kbd);
+    }
     const dd = document.createElement("dd");
     dd.textContent = s.action;
     dl.append(dt, dd);

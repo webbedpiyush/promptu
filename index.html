@@ -7,22 +7,38 @@
     <link rel="stylesheet" href="/src/editor/editor.css" />
   </head>
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2a.7.7 0 0 0 0-1.2l-8-5.2c-.5-.4-1.2 0-1.2.6Z" fill="currentColor" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1" fill="currentColor" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1" fill="currentColor" /></symbol>
+      <symbol id="i-top" viewBox="0 0 16 16"><path d="M3 2.5h10M8 13.5V6M4.5 9.5 8 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="8" cy="8" r="2" fill="currentColor" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.8 4.2c0-.7.6-1.2 1.2-1.2h3l1.5 1.6H13c.7 0 1.2.5 1.2 1.2v6c0 .7-.5 1.2-1.2 1.2H3c-.6 0-1.2-.5-1.2-1.2V4.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></symbol>
+      <symbol id="i-camera" viewBox="0 0 16 16"><rect x="1.5" y="2" width="13" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="8" cy="4.5" r="1" fill="currentColor" /><path d="M4 10h8M5.5 13h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></symbol>
+      <symbol id="i-float" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" /><rect x="7.5" y="7.5" width="5" height="3.5" rx=".8" fill="currentColor" /></symbol>
+    </svg>
+
     <div class="app">
       <aside class="sidebar">
-        <header class="brand">
+        <header class="brand" data-tauri-drag-region>
           <span class="logo" aria-hidden="true"></span>
-          <span>Promptu</span>
-          <button id="new" class="icon-btn" title="New script" aria-label="New script">+</button>
+          <span class="name" data-tauri-drag-region>Promptu</span>
+          <button id="new" class="icon-btn" title="New script" aria-label="New script"><svg><use href="#i-plus" /></svg></button>
         </header>
+        <p class="section-label">Scripts</p>
         <ul id="list" class="list" aria-label="Scripts"></ul>
-        <button id="open-folder" class="link-btn">Open scripts folder</button>
+        <button id="open-folder" class="folder-btn"><svg><use href="#i-folder" /></svg>Open scripts folder</button>
       </aside>
 
       <main class="editor">
-        <input id="title" class="title" placeholder="Untitled" spellcheck="false" aria-label="Script title" />
-        <textarea id="body" class="body" placeholder="Write or paste your script here…" aria-label="Script"></textarea>
+        <div class="drag" data-tauri-drag-region></div>
+        <div class="page">
+          <input id="title" class="title" placeholder="Untitled" spellcheck="false" aria-label="Script title" />
+          <p class="hint"><code># Heading</code> starts a section · <code>[cue]</code> is a note only you see</p>
+          <textarea id="body" class="body" placeholder="Write or paste your script here…" aria-label="Script"></textarea>
+        </div>
         <footer class="meta">
-          <span id="stats">0 words · 0:00</span>
+          <span id="stats" class="stats">0 words · 0:00</span>
           <span id="saved" class="saved"></span>
           <span class="spacer"></span>
           <button id="delete" class="link-btn danger">Delete</button>
@@ -30,16 +46,25 @@
       </main>
 
       <aside class="controls">
-        <section class="transport">
-          <button id="show" class="btn">Hide prompter</button>
+        <div class="drag" data-tauri-drag-region></div>
+        <section class="card transport">
+          <button id="play" class="play" data-state="idle">
+            <svg class="i-play"><use href="#i-play" /></svg>
+            <svg class="i-pause"><use href="#i-pause" /></svg>
+            <span id="play-label">Play</span>
+          </button>
           <div class="row">
-            <button id="restart" class="btn ghost" title="Back to the top">↺ Top</button>
-            <button id="play" class="btn primary">Play</button>
+            <button id="restart" class="btn" title="Back to the top"><svg><use href="#i-top" /></svg>Top</button>
+            <button id="show" class="btn"><svg><use href="#i-eye" /></svg><span id="show-label">Hide prompter</span></button>
           </div>
-          <div class="progress"><div id="progress" class="progress-fill"></div></div>
+          <div class="progress-row">
+            <div class="progress"><div id="progress" class="progress-fill"></div></div>
+            <output id="progress-out">0%</output>
+          </div>
         </section>
 
         <section class="group">
+          <p class="section-label">Reading</p>
           <label class="field">
             <span>Speed <output id="speedWpm-out"></output></span>
             <input id="speedWpm" type="range" />
@@ -48,6 +73,18 @@
             <span>Text size <output id="fontSize-out"></output></span>
             <input id="fontSize" type="range" />
           </label>
+          <label class="field">
+            <span>Countdown <output id="countdown-out"></output></span>
+            <input id="countdown" type="range" />
+          </label>
+        </section>
+
+        <section class="group">
+          <p class="section-label">Panel</p>
+          <div class="segmented" role="radiogroup" aria-label="Placement">
+            <button data-placement="camera" role="radio"><svg><use href="#i-camera" /></svg>Under camera</button>
+            <button data-placement="free" role="radio"><svg><use href="#i-float" /></svg>Floating</button>
+          </div>
           <label class="field">
             <span>Width <output id="width-out"></output></span>
             <input id="width" type="range" />
@@ -60,25 +97,27 @@
             <span>Background <output id="opacity-out"></output></span>
             <input id="opacity" type="range" />
           </label>
-          <label class="field">
-            <span>Countdown <output id="countdown-out"></output></span>
-            <input id="countdown" type="range" />
-          </label>
         </section>
 
         <section class="group">
-          <div class="segmented" role="radiogroup" aria-label="Placement">
-            <button data-placement="camera" role="radio">Under camera</button>
-            <button data-placement="free" role="radio">Floating</button>
-          </div>
-          <label class="toggle"><input id="hideFromCapture" type="checkbox" /> Hide from screen sharing</label>
+          <p class="section-label">Behaviour</p>
+          <label class="switch">
+            <span><strong>Hide from screen sharing</strong><small>Left out of shares and recordings</small></span>
+            <input id="hideFromCapture" type="checkbox" role="switch" />
+          </label>
           <p id="capture-note" class="note" hidden></p>
-          <label class="toggle"><input id="clickThrough" type="checkbox" /> Click-through panel</label>
-          <label class="toggle"><input id="mirror" type="checkbox" /> Mirror text</label>
+          <label class="switch">
+            <span><strong>Click-through</strong><small>Clicks go to the app underneath</small></span>
+            <input id="clickThrough" type="checkbox" role="switch" />
+          </label>
+          <label class="switch">
+            <span><strong>Mirror text</strong><small>For beam-splitter glass</small></span>
+            <input id="mirror" type="checkbox" role="switch" />
+          </label>
         </section>
 
         <section class="group keys">
-          <h3>Shortcuts <small>(work in any app)</small></h3>
+          <p class="section-label">Shortcuts <small>work in any app</small></p>
           <dl id="keys"></dl>
         </section>
       </aside>

@@ -10,7 +10,16 @@ All notable changes to Promptu. Versions follow [Semantic Versioning](https://se
 - Draft GitHub Releases with installers for macOS (Apple Silicon and Intel), Windows and Linux when a version tag is pushed.
 - Tests for script parsing and settings.
 
+### Changed
+- A redesigned editor: scripts listed with when they were last edited, a Play / Pause button with icons,
+  settings in Reading, Panel and Behaviour groups, switches instead of checkboxes, and shortcuts shown as keys.
+- macOS: the title bar blends into the window.
+- The prompter: a handle to drag the floating panel by, and a softer progress bar.
+- The editor's progress bar moves while the script scrolls, not only on play and pause.
+
 ### Fixed
+- The 3-2-1 overlay never went away, so the script on the prompter was always dimmed.
+- The saved reading speed went back to 140 wpm every time Promptu started.
 - Closing the editor left Promptu running with no window. It now quits, and saves the script first.
 - macOS: clicking the prompter took focus away from the call or presentation app.
 - A floating prompter forgot where it was dragged.
