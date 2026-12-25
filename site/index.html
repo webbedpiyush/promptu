@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Promptu: the invisible teleprompter for macOS, Windows and Linux</title>
   <meta name="description" content="Promptu puts your script right under your camera so you keep eye contact, and keeps it out of screen sharing. Free and open source, for macOS, Windows and Linux." />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="theme-color" content="#f6f4ef" />
   <link rel="canonical" href="https://webbedpiyush.github.io/promptu/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -26,305 +26,390 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
-
-  <header class="nav">
+  <header class="nav" id="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="Promptu home">
-        <img src="favicon.svg" alt="" width="28" height="28" />
-        <span>Promptu</span>
+        <img src="favicon.svg" alt="" width="24" height="24" />
+        <span class="serif">Promptu</span>
       </a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
         <a href="#invisible">Invisible</a>
         <a href="#platforms">Platforms</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-ghost btn-sm" href="https://github.com/webbedpiyush/promptu" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          GitHub
-        </a>
-        <a class="btn btn-primary btn-sm" href="#download">Download</a>
+        <a class="link" href="https://github.com/webbedpiyush/promptu" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ink btn-sm" href="#download">Download</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow reveal"><span class="dot"></span> Free &amp; open source · macOS · Windows · Linux</p>
-        <h1 class="reveal">Read your script.<br /><em>Keep eye contact.</em></h1>
-        <p class="lede reveal">
+      <div class="hero-sky" aria-hidden="true"></div>
+
+      <!-- floating fragments of the app -->
+      <div class="floaters" aria-hidden="true">
+        <div class="fl f1"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></div>
+        <div class="fl f2"><span class="dot-live"></span>Hidden from share</div>
+        <div class="fl f3"><b>150</b> wpm</div>
+        <div class="fl f4 mono"># Intro</div>
+        <div class="fl f5"><i>[pause]</i></div>
+        <div class="fl f6 mono">script.md</div>
+        <div class="fl f7"><span class="lens-dot"></span></div>
+        <div class="fl f8 serif">3</div>
+      </div>
+
+      <div class="wrap hero-inner">
+        <a class="pill-badge rise" href="https://github.com/webbedpiyush/promptu" target="_blank" rel="noopener">
+          <span class="tag">New</span> Open source on GitHub <span aria-hidden="true">→</span>
+        </a>
+        <h1 class="serif rise" style="--delay: .05s">Read your script.<br />Keep eye contact.</h1>
+        <p class="lede rise" style="--delay: .12s">
           Promptu hangs your notes right under your camera, so you look at people while you read.
-          And when you share your screen, it isn't there.
+          When you share your screen, it isn't there.
         </p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-primary btn-lg" href="#download" id="hero-download">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span id="hero-download-label">Download for free</span>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#invisible">See it disappear</a>
+
+        <div class="hero-cta rise" style="--delay: .18s">
+          <div class="cta-bar">
+            <span class="cta-bar-label">
+              <img src="favicon.svg" alt="" width="20" height="20" />
+              <span>Promptu for <b id="os-name">your computer</b></span>
+            </span>
+            <a class="btn btn-ink" href="#download" id="hero-download">Download <span aria-hidden="true">›</span></a>
+          </div>
+          <ul class="checks">
+            <li>100% free</li>
+            <li>No account</li>
+            <li>macOS · Windows · Linux</li>
+          </ul>
         </div>
+      </div>
 
-        <!-- The demo: a laptop, a call, and the prompter under the camera. -->
-        <div class="demo reveal" id="demo" data-view="you">
-          <div class="laptop">
-            <div class="screen">
-              <div class="notch"><span class="lens"></span></div>
-
-              <div class="call">
-                <div class="call-top">
-                  <span class="rec"></span> Weekly product review
-                  <span class="call-time" id="call-time">12:04</span>
-                </div>
-                <div class="tiles">
-                  <div class="tile t1"><span class="avatar">MJ</span><span class="name">Maya</span></div>
-                  <div class="tile t2"><span class="avatar">DK</span><span class="name">Dev</span></div>
-                  <div class="tile t3"><span class="avatar">SR</span><span class="name">Sam</span></div>
-                  <div class="tile t4 you"><span class="avatar">You</span><span class="name">You · sharing</span></div>
-                </div>
-                <div class="call-bar">
-                  <span class="cb"></span><span class="cb"></span>
-                  <span class="cb share">Sharing screen</span>
-                  <span class="cb leave"></span>
-                </div>
+      <!-- the demo, framed on a painted canvas -->
+      <div class="wrap">
+        <div class="canvas canvas-dusk grain rise" style="--delay: .26s">
+          <div class="demo" id="demo" data-view="you">
+            <div class="demo-top">
+              <div class="seg" role="radiogroup" aria-label="Point of view">
+                <button role="radio" aria-checked="true" data-view="you">Your screen</button>
+                <button role="radio" aria-checked="false" data-view="them">What they see</button>
               </div>
+            </div>
 
-              <div class="prompter" id="prompter" aria-label="A Promptu panel scrolling a script">
-                <div class="p-viewport">
-                  <div class="p-track" id="track">
-                    <h4>Intro</h4>
-                    <p>Thanks for joining, everyone. Quick update on the launch before we dig into the numbers.</p>
-                    <p><span class="cue">[smile, slow down]</span> Signups are up thirty percent since we shipped the new onboarding.</p>
-                    <h4>The ask</h4>
-                    <p>I'd like two more weeks to polish the Windows build before we announce it.</p>
-                    <p><span class="cue">(share the roadmap)</span> Here's what that buys us, step by step.</p>
-                    <h4>Wrap up</h4>
-                    <p>Questions now, or ping me after. Thanks, all.</p>
-                    <p class="end">— end —</p>
+            <div class="laptop">
+              <div class="screen">
+                <div class="notch"><span class="lens"></span></div>
+
+                <div class="call">
+                  <div class="call-top">
+                    <span class="rec"></span> Weekly product review
+                    <span class="call-time" id="call-time">12:04</span>
+                  </div>
+                  <div class="tiles">
+                    <div class="tile t1"><span class="avatar">MJ</span><span class="name">Maya</span></div>
+                    <div class="tile t2"><span class="avatar">DK</span><span class="name">Dev</span></div>
+                    <div class="tile t3"><span class="avatar">SR</span><span class="name">Sam</span></div>
+                    <div class="tile t4"><span class="avatar">You</span><span class="name">You · presenting</span></div>
+                  </div>
+                  <div class="call-bar">
+                    <span class="cb"></span><span class="cb"></span>
+                    <span class="cb share">Sharing screen</span>
+                    <span class="cb leave"></span>
                   </div>
                 </div>
-                <div class="p-bar"><div class="p-fill" id="pfill"></div></div>
+
+                <div class="prompter" id="prompter" aria-label="A Promptu panel scrolling a script">
+                  <div class="p-viewport">
+                    <div class="p-track" id="track">
+                      <h4>Intro</h4>
+                      <p>Thanks for joining, everyone. Quick update on the launch before we dig into the numbers.</p>
+                      <p><span class="cue">[smile, slow down]</span> Signups are up thirty percent since we shipped the new onboarding.</p>
+                      <h4>The ask</h4>
+                      <p>I'd like two more weeks to polish the Windows build before we announce it.</p>
+                      <p><span class="cue">(share the roadmap)</span> Here's what that buys us, step by step.</p>
+                      <h4>Wrap up</h4>
+                      <p>Questions now, or ping me after. Thanks, all.</p>
+                      <p class="end">— end —</p>
+                    </div>
+                  </div>
+                  <div class="p-bar"><div class="p-fill" id="pfill"></div></div>
+                </div>
+
+                <div class="viewer-banner">This is what the call sees: no prompter</div>
               </div>
-
-              <div class="viewer-banner">You're viewing <b>your</b> shared screen, as the call sees it</div>
+              <div class="base"></div>
             </div>
-            <div class="base"></div>
-          </div>
 
-          <div class="demo-controls">
-            <button class="chip" id="demo-play" aria-pressed="true">
-              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.8" height="10" rx="1" fill="currentColor"/><rect x="9.2" y="3" width="2.8" height="10" rx="1" fill="currentColor"/></svg>
-              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5-8-5Z" fill="currentColor"/></svg>
-              <span>Pause</span>
-            </button>
-            <label class="speed">
-              <span>Speed</span>
-              <input type="range" id="demo-speed" min="80" max="260" step="10" value="150" aria-label="Reading speed" />
-              <output id="demo-speed-out">150 wpm</output>
-            </label>
-            <div class="seg" role="radiogroup" aria-label="Point of view">
-              <button role="radio" aria-checked="true" data-view="you">Your screen</button>
-              <button role="radio" aria-checked="false" data-view="them">What they see</button>
+            <div class="demo-controls">
+              <button class="ctl" id="demo-play" aria-pressed="true">
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.8" height="10" rx="1" fill="currentColor"/><rect x="9.2" y="3" width="2.8" height="10" rx="1" fill="currentColor"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5-8-5Z" fill="currentColor"/></svg>
+                <span>Pause</span>
+              </button>
+              <label class="ctl speed">
+                <span>Speed</span>
+                <input type="range" id="demo-speed" min="80" max="260" step="10" value="150" aria-label="Reading speed" />
+                <output id="demo-speed-out" class="mono">150 wpm</output>
+              </label>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ WORKS WITH ============ -->
-    <section class="works">
+    <!-- ================= STATS + STRIP ================= -->
+    <section class="proof">
       <div class="wrap">
-        <p>Kept out of</p>
-        <ul>
+        <h2 class="serif center reveal">Built for the moment you<br />hit "Share screen".</h2>
+        <div class="stats reveal">
+          <div class="stat">
+            <span class="stat-ic">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <b class="serif">3</b><span>operating systems</span>
+          </div>
+          <div class="stat">
+            <span class="stat-ic">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M4 20 20 4" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <b class="serif">On</b><span>hidden from sharing, by default</span>
+          </div>
+          <div class="stat">
+            <span class="stat-ic">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 12.5 11 14.5 15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <b class="serif">$0</b><span>free and MIT licensed</span>
+          </div>
+        </div>
+        <p class="strip-label reveal">Left out of the picture on</p>
+        <ul class="strip reveal">
           <li>Zoom</li><li>Google Meet</li><li>Microsoft Teams</li><li>OBS</li><li>Screenshots</li><li>Recordings</li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ FEATURES ============ -->
-    <section class="section" id="features">
+    <!-- ================= PROBLEM ================= -->
+    <section class="section tint" id="problem">
       <div class="wrap">
-        <p class="kicker reveal">Features</p>
-        <h2 class="reveal">Everything a teleprompter needs.<br /><em>Nothing you'll notice.</em></h2>
+        <h2 class="serif center reveal">Reading off a notes window?<br />Everyone can tell.</h2>
+        <p class="sub center reveal">Your eyes drift away from the lens, and the moment you share your screen, your notes are on it too.</p>
 
-        <div class="bento">
-          <article class="card span-2 reveal">
-            <div class="card-art art-notch" aria-hidden="true">
-              <div class="mini-screen">
-                <div class="mini-notch"><span></span></div>
-                <div class="mini-panel"><i></i><i></i><i class="short"></i></div>
+        <div class="problem reveal">
+          <figure class="pcard">
+            <span class="pill-tag bad">✕ Notes in a window</span>
+            <div class="pscreen">
+              <div class="pnotch"></div>
+              <div class="pwin notes">
+                <div class="pwin-bar"><i></i><i></i><i></i><span>my-notes.txt</span></div>
+                <div class="pwin-lines"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
+              </div>
+              <div class="pwin slides"><div class="pwin-bar"><i></i><i></i><i></i><span>Q4 review</span></div></div>
+              <span class="callout callout-bad">In your screen share</span>
+            </div>
+            <figcaption>Notes sit far from the camera, and they're in your screen share.</figcaption>
+          </figure>
+
+          <figure class="pcard">
+            <span class="pill-tag good">✓ With Promptu</span>
+            <div class="pscreen">
+              <div class="pnotch"></div>
+              <div class="ppanel"><i></i><i></i><i class="s"></i></div>
+              <div class="pwin slides wide"><div class="pwin-bar"><i></i><i></i><i></i><span>Q4 review</span></div></div>
+              <span class="callout callout-good">Only on your screen</span>
+            </div>
+            <figcaption>Your script hangs under the camera, and the share shows only your slides.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY NOT ================= -->
+    <section class="section">
+      <div class="wrap">
+        <h2 class="serif center reveal">Why not a notes app, or a Mac teleprompter?</h2>
+        <div class="whynot reveal">
+          <div class="wn">
+            <h3>Notes or a doc</h3>
+            <ul class="x">
+              <li>Shows up when you share your screen</li>
+              <li>Your eyes go far from the camera</li>
+              <li>You scroll by hand while talking</li>
+            </ul>
+          </div>
+          <div class="wn">
+            <h3>Mac-only notch apps</h3>
+            <ul class="x">
+              <li>Nothing for Windows or Linux</li>
+              <li>Some cost up to $30</li>
+              <li>Scripts often kept inside the app</li>
+            </ul>
+          </div>
+          <div class="wn us">
+            <h3><img src="favicon.svg" alt="" width="18" height="18" /> Promptu</h3>
+            <ul class="v">
+              <li>Hidden from sharing on Mac and Windows</li>
+              <li>Under the camera, scrolling at your pace</li>
+              <li>Free, open source, on all three OSes</li>
+            </ul>
+          </div>
+        </div>
+        <div class="center reveal"><a class="btn btn-ink btn-lg" href="#download">Get Promptu, free</a></div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <h2 class="serif center reveal">How Promptu works</h2>
+        <p class="sub center reveal">No account, no setup. Open it, paste your script, press play.</p>
+
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-art art-peach">
+              <div class="mini-editor">
+                <div class="me-title serif">Launch video</div>
+                <p><span class="mono acc"># Intro</span></p>
+                <p>Hi there. In the next two minutes…</p>
+                <p><span class="cue">[smile]</span> Here's the problem.</p>
+                <div class="me-foot mono">120 words · 0:48 at 150 wpm</div>
               </div>
             </div>
-            <h3>Right under the lens</h3>
-            <p>The panel hangs from the top centre of your screen. On a MacBook it blends into the notch, so your eyes stay a few millimetres from the camera. Prefer it elsewhere? Switch to floating and drag it anywhere.</p>
+            <h3><span class="num">1</span>Write or paste your script</h3>
+            <p>Scripts are Markdown files in <code>Documents/Promptu</code>. <code># Headings</code> mark sections; <code>[cues]</code> are notes only you see.</p>
           </article>
 
-          <article class="card reveal">
-            <div class="card-art art-eye" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="7" fill="currentColor"/><path d="M12 54 52 10" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <article class="step reveal">
+            <div class="step-art art-sage">
+              <div class="mini-screen">
+                <div class="ms-notch"><span></span></div>
+                <div class="ms-panel">
+                  <span class="mono acc">INTRO</span>
+                  <p>Thanks for joining, everyone. Quick update on the launch…</p>
+                </div>
+              </div>
             </div>
-            <h3>Hidden from screen sharing</h3>
-            <p>On by default. The panel is left out of shares, screenshots and recordings on Windows and macOS.</p>
+            <h3><span class="num">2</span>It hangs under your camera</h3>
+            <p>The panel docks at the top centre and blends into a MacBook's notch. Or let it float, and drag it anywhere.</p>
           </article>
 
-          <article class="card reveal">
-            <div class="card-art art-speed" aria-hidden="true">
-              <div class="gauge"><span style="--v: .58"></span></div>
-              <b>150 <small>wpm</small></b>
+          <article class="step reveal">
+            <div class="step-art art-sky">
+              <div class="keys-art">
+                <div class="krow"><kbd>⌃</kbd><kbd>⌥</kbd><kbd class="w">Space</kbd></div>
+                <div class="toast"><span class="mono">3</span> Starting…</div>
+              </div>
             </div>
-            <h3>Scrolls at your pace</h3>
-            <p>Set words per minute. You get a 3-2-1 countdown and a progress bar. Click to pause, or scroll to move by hand.</p>
+            <h3><span class="num">3</span>Press play from any app</h3>
+            <p>Global shortcuts work with Zoom, Meet or Keynote in front: play, pause, faster, slower, nudge. A 3-2-1 countdown gets you ready.</p>
           </article>
 
-          <article class="card reveal">
-            <div class="card-art art-cues" aria-hidden="true">
-              <p><b># The ask</b></p>
-              <p><span>[pause]</span> Two more weeks…</p>
+          <article class="step reveal">
+            <div class="step-art art-lilac">
+              <div class="share-art">
+                <div class="sa-head"><span class="dot-live"></span> You're sharing your screen</div>
+                <div class="sa-screen"><div class="sa-notch"></div><div class="sa-win"></div></div>
+                <div class="sa-foot">Prompter: <b>not visible</b></div>
+              </div>
             </div>
-            <h3>Cues and sections</h3>
-            <p><code>[brackets]</code> and <code>(parentheses)</code> are notes for you: shown dimmed and left out of the timing. <code># Headings</code> become section labels.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-art art-keys" aria-hidden="true">
-              <kbd>⌃</kbd><kbd>⌥</kbd><kbd class="wide">Space</kbd>
-            </div>
-            <h3>Shortcuts that work anywhere</h3>
-            <p>Play, pause, speed up and nudge, even with Zoom, Meet or Keynote in front. And clicking the panel doesn't pull focus from your call.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-art art-mirror" aria-hidden="true"><span>Hello</span><i></i><span>Hello</span></div>
-            <h3>Mirror mode</h3>
-            <p>Flip the text for beam-splitter glass, so a hardware teleprompter reads it the right way round.</p>
-          </article>
-
-          <article class="card span-2 reveal">
-            <div class="card-art art-files" aria-hidden="true">
-              <div class="file"><span class="ext">.md</span>Launch video</div>
-              <div class="file"><span class="ext">.md</span>Monday standup</div>
-              <div class="file"><span class="ext">.md</span>Investor update</div>
-            </div>
-            <h3>Your scripts are just Markdown files</h3>
-            <p>They live in <code>Documents/Promptu</code>. Edit them in any app and sync the folder however you like. No account, no cloud, no analytics. Deleted scripts go to a <code>.trash</code> folder, not into the void.</p>
+            <h3><span class="num">4</span>Share your screen. It isn't there.</h3>
+            <p>Promptu asks the OS to leave its windows out of shares, screenshots and recordings. You see your notes; they see you.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <ul class="extras reveal">
-          <li>Floating or docked</li>
-          <li>Click-through panel</li>
-          <li>Text size, width, height, opacity</li>
-          <li>Menu bar / tray controls</li>
-          <li>Remembers where you dragged it</li>
+    <!-- ================= INVISIBLE (dark band) ================= -->
+    <section class="band" id="invisible">
+      <div class="wrap">
+        <h2 class="serif center reveal">You see your notes.<br /><span class="dim">They see</span> <s>your notes</s> you.</h2>
+        <div class="center reveal">
+          <div class="seg seg-dark" role="radiogroup" aria-label="Compare views" id="band-seg">
+            <button role="radio" aria-checked="true" data-band="you">Your screen</button>
+            <button role="radio" aria-checked="false" data-band="them">In the share</button>
+          </div>
+        </div>
+        <div class="band-stage reveal" id="band-stage" data-band="you">
+          <div class="bs-screen">
+            <div class="bs-notch"></div>
+            <div class="bs-panel">
+              <span class="mono acc">THE ASK</span>
+              <p>I'd like two more weeks to polish the Windows build…</p>
+            </div>
+            <div class="bs-slide">
+              <div class="bs-slide-bar"><i></i><i></i><i></i><span>Roadmap · Q1</span></div>
+              <div class="bs-slide-body">
+                <b class="serif">Windows beta</b>
+                <div class="bars"><i style="--w: 80%"></i><i style="--w: 55%"></i><i style="--w: 68%"></i></div>
+              </div>
+            </div>
+            <span class="bs-live">● Live</span>
+          </div>
+        </div>
+        <ul class="band-notes reveal">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows: <code>WDA_EXCLUDEFROMCAPTURE</code></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>macOS: left out of window sharing</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Clicking it doesn't steal focus from your call</li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ INVISIBLE ============ -->
-    <section class="section split" id="invisible">
-      <div class="wrap split-inner">
-        <div class="split-copy">
-          <p class="kicker reveal">Invisible</p>
-          <h2 class="reveal">You see your notes.<br /><em>They see you.</em></h2>
-          <p class="reveal">
-            Promptu asks the operating system to leave its windows out of every capture: the share in your call,
-            screenshots, and recordings. On Windows that's <code>WDA_EXCLUDEFROMCAPTURE</code>; on macOS,
-            a window that doesn't take part in sharing.
-          </p>
-          <p class="reveal muted">
-            Want proof? Start a share and look at your preview, or try the demo above with
-            <button class="inline-link" data-jump="them">What they see</button>.
-          </p>
-        </div>
-        <div class="compare reveal" aria-hidden="true">
-          <figure>
-            <div class="cmp-screen">
-              <div class="cmp-notch"></div>
-              <div class="cmp-panel"><i></i><i></i><i class="short"></i></div>
-              <div class="cmp-window"></div>
-            </div>
-            <figcaption>On your screen</figcaption>
-          </figure>
-          <figure>
-            <div class="cmp-screen shared">
-              <div class="cmp-notch"></div>
-              <div class="cmp-window"></div>
-              <span class="cmp-live">● Live</span>
-            </div>
-            <figcaption>In the share</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ APP SCREENSHOT ============ -->
-    <section class="section shot">
+    <!-- ================= THE APP ================= -->
+    <section class="section">
       <div class="wrap">
-        <p class="kicker reveal">The app</p>
-        <h2 class="reveal">A calm editor for<br /><em>what you're about to say.</em></h2>
-        <p class="sub reveal">Write on the left, tune the panel on the right. It shows how long the script takes to read at your speed.</p>
-        <div class="shot-frame reveal">
-          <img src="editor.png" alt="The Promptu editor: a list of scripts, a script being edited, and playback and panel settings" width="1800" height="1235" loading="lazy" />
+        <div class="split-head">
+          <h2 class="serif reveal">A calm editor for<br />what you're about to say</h2>
+          <p class="reveal">Write on the left, tune the panel on the right: speed, text size, width, height, background, countdown, mirror mode and click-through. It tells you how long the script takes to read.</p>
+        </div>
+        <div class="canvas canvas-sage grain reveal">
+          <img class="shot" src="editor.png" alt="The Promptu editor: a list of scripts, a script being edited, and playback and panel settings" width="1800" height="1235" loading="lazy" />
+        </div>
+        <div class="trio">
+          <div class="reveal"><h3 class="serif">Scrolls at your pace</h3><p>Words per minute, a progress bar, click to pause, scroll to move by hand.</p></div>
+          <div class="reveal"><h3 class="serif">Cues stay out of the timing</h3><p><code>[brackets]</code> and <code>(parentheses)</code> show dimmed and aren't counted as words.</p></div>
+          <div class="reveal"><h3 class="serif">Menu bar and tray</h3><p>Play, pause, back to the top, show or hide, without opening the editor.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PLATFORMS ============ -->
-    <section class="section" id="platforms">
+    <!-- ================= PLATFORMS ================= -->
+    <section class="section tint" id="platforms">
       <div class="wrap">
-        <p class="kicker reveal">Platforms</p>
-        <h2 class="reveal">Not just for Macs.</h2>
-        <p class="sub reveal">Most notch teleprompters are Mac-only. Promptu is built for all three, and is honest about what each one allows.</p>
-
-        <div class="platforms">
-          <article class="plat reveal">
-            <div class="plat-head"><span class="os">macOS</span><span class="badge ok">Hidden</span></div>
-            <p>Blends into the notch, sits above the menu bar, and doesn't steal focus. Hidden from many capture apps; ScreenCaptureKit on macOS 15+ can differ, so check yours with the included <code>captest</code> tool.</p>
-            <small>Apple Silicon and Intel</small>
-          </article>
-          <article class="plat reveal">
-            <div class="plat-head"><span class="os">Windows</span><span class="badge ok">Hidden</span></div>
-            <p>Hidden from Zoom, Teams, Meet and OBS on Windows 10 (2004 or later) and Windows 11.</p>
-            <small>.msi and .exe installers</small>
-          </article>
-          <article class="plat reveal">
-            <div class="plat-head"><span class="os">Linux</span><span class="badge warn">Workaround</span></div>
-            <p>Linux has no standard way to hide a window yet. Share a single window instead of the whole screen, or keep the prompter on a screen you don't share. Hyprland: use a <code>no_screen_share</code> rule.</p>
-            <small>.deb, .rpm and AppImage</small>
-          </article>
+        <div class="split-head">
+          <h2 class="serif reveal">Not just for Macs</h2>
+          <p class="reveal">Most notch teleprompters are Mac-only. Promptu runs on all three, and is honest about what each OS allows.</p>
         </div>
-
-        <div class="table-wrap reveal">
-          <table class="vs">
-            <thead>
-              <tr><th></th><th>Typical notch teleprompter</th><th class="us">Promptu</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Runs on</td><td>macOS only</td><td class="us">macOS, Windows, Linux</td></tr>
-              <tr><td>Price</td><td>Free to $30</td><td class="us">Free, MIT licence</td></tr>
-              <tr><td>Hidden from screen share</td><td>Yes (Mac)</td><td class="us">Yes on Mac and Windows</td></tr>
-              <tr><td>Scripts stored as</td><td>App database or iCloud</td><td class="us">Plain Markdown files</td></tr>
-              <tr><td>Account or tracking</td><td>Varies</td><td class="us">None</td></tr>
-              <tr><td>Source code</td><td>Sometimes</td><td class="us">Always, on GitHub</td></tr>
-            </tbody>
-          </table>
+        <div class="plats">
+          <article class="plat reveal">
+            <div class="plat-head"><h3 class="serif">macOS</h3><span class="state ok">Hidden</span></div>
+            <p>Blends into the notch, sits above the menu bar, and never steals focus. Hidden from many capture apps; ScreenCaptureKit on macOS 15+ can differ, so check yours with the included <code>captest</code>.</p>
+            <div class="plat-foot mono">Apple Silicon · Intel</div>
+          </article>
+          <article class="plat reveal">
+            <div class="plat-head"><h3 class="serif">Windows</h3><span class="state ok">Hidden</span></div>
+            <p>Hidden from Zoom, Teams, Meet and OBS on Windows 10 (version 2004 or later) and Windows 11.</p>
+            <div class="plat-foot mono">.msi · .exe</div>
+          </article>
+          <article class="plat reveal">
+            <div class="plat-head"><h3 class="serif">Linux</h3><span class="state warn">Workaround</span></div>
+            <p>Linux has no standard way to hide a window yet. Share one window instead of the whole screen, or keep the prompter on a screen you don't share. Hyprland: add a <code>no_screen_share</code> rule.</p>
+            <div class="plat-foot mono">.deb · .rpm · AppImage</div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SHORTCUTS + ROADMAP ============ -->
-    <section class="section duo">
-      <div class="wrap duo-inner">
-        <article class="panel-card reveal">
-          <p class="kicker">Shortcuts</p>
-          <h3>Drive it without looking.</h3>
+    <!-- ================= SHORTCUTS + ROADMAP ================= -->
+    <section class="section">
+      <div class="wrap duo">
+        <div class="reveal">
+          <h2 class="serif">Drive it without looking</h2>
           <dl class="keys">
             <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></dt><dd>Play / pause</dd>
             <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Faster / slower</dd>
@@ -332,76 +417,72 @@
             <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>R</kbd></dt><dd>Back to the top</dd>
             <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>H</kbd></dt><dd>Show / hide the prompter</dd>
           </dl>
-          <small class="muted">Ctrl + Alt on Windows and Linux.</small>
-        </article>
-        <article class="panel-card reveal">
-          <p class="kicker">Coming next</p>
-          <h3>Where Promptu is going.</h3>
+          <p class="small">Ctrl + Alt on Windows and Linux.</p>
+        </div>
+        <div class="reveal">
+          <h2 class="serif">What's next</h2>
           <ol class="roadmap">
-            <li><span class="ver">v0.2</span><div><b>Share check</b>A button that captures your screen and shows whether the prompter can be seen.</div></li>
-            <li><span class="ver">v0.3</span><div><b>Voice-follow</b>Scrolls as you speak, with speech recognition that runs on your computer.</div></li>
-            <li><span class="ver">v0.4</span><div><b>Phone remote</b>Play, pause and edit live from your phone on the same Wi-Fi.</div></li>
-            <li><span class="ver">v1.0</span><div><b>Signed builds and auto-update</b></div></li>
+            <li><span class="mono">v0.2</span><div><b>Share check</b>Captures your screen and shows whether the prompter can be seen.</div></li>
+            <li><span class="mono">v0.3</span><div><b>Voice-follow</b>Scrolls as you speak, with speech recognition on your own computer.</div></li>
+            <li><span class="mono">v0.4</span><div><b>Phone remote</b>Play, pause and edit live from your phone on the same Wi-Fi.</div></li>
+            <li><span class="mono">v1.0</span><div><b>Signed builds and auto-update</b>Installs without security warnings.</div></li>
           </ol>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
+    <!-- ================= FAQ ================= -->
     <section class="section" id="faq">
       <div class="wrap faq-wrap">
-        <div>
-          <p class="kicker reveal">FAQ</p>
-          <h2 class="reveal">Questions,<br /><em>answered.</em></h2>
-        </div>
-        <div class="faq">
-          <details class="reveal">
+        <h2 class="serif center reveal">Questions, answered.</h2>
+        <div class="faq reveal">
+          <details open>
             <summary>Can people on my call really not see it?</summary>
             <p>On Windows 10 (2004+) and 11, the panel is excluded from capture, so Zoom, Teams, Meet and OBS don't see it. On macOS it's hidden from many capture apps, but reports differ for ScreenCaptureKit on macOS 15+. Do a quick test share before an important call. On Linux it isn't hidden yet; see the workarounds above.</p>
           </details>
-          <details class="reveal">
+          <details>
             <summary>Is it really free?</summary>
             <p>Yes. Promptu is open source under the MIT licence. No trial, no subscription, no account.</p>
           </details>
-          <details class="reveal">
+          <details>
             <summary>Does it need a MacBook with a notch?</summary>
-            <p>No. On a screen without a notch the panel hangs from the top centre, right under where a webcam usually sits. You can also make it float and put it anywhere.</p>
+            <p>No. Without a notch, the panel hangs from the top centre of the screen, right under where a webcam usually sits. You can also make it float and put it anywhere.</p>
           </details>
-          <details class="reveal">
+          <details>
             <summary>Where are my scripts stored?</summary>
-            <p>As Markdown files in <code>Documents/Promptu</code> on your computer. Nothing is uploaded anywhere.</p>
+            <p>As Markdown files in <code>Documents/Promptu</code> on your computer. Nothing is uploaded anywhere, and deleted scripts go to a <code>.trash</code> folder.</p>
           </details>
-          <details class="reveal">
+          <details>
             <summary>macOS says the app "is damaged" or "can't be opened".</summary>
             <p>The builds aren't code-signed yet. Right-click the app and choose <b>Open</b>, or run <code>xattr -cr /Applications/Promptu.app</code>. On Windows, SmartScreen may warn about an unknown publisher: choose <b>More info → Run anyway</b>.</p>
           </details>
-          <details class="reveal">
+          <details>
             <summary>Does it scroll by following my voice?</summary>
             <p>Not yet. Today it scrolls at a speed you set. Voice-follow, with speech recognition on your own computer, is planned for v0.3.</p>
+          </details>
+          <details>
+            <summary>Can I use it with a glass teleprompter?</summary>
+            <p>Yes. Turn on mirror mode and the text flips for beam-splitter glass.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ============ DOWNLOAD ============ -->
-    <section class="section cta" id="download">
+    <!-- ================= DOWNLOAD ================= -->
+    <section class="section" id="download">
       <div class="wrap">
-        <div class="cta-card reveal">
-          <img src="favicon.svg" alt="" width="64" height="64" />
-          <h2>Look at them,<br /><em>not at your notes.</em></h2>
-          <p>Free for macOS, Windows and Linux.</p>
-          <div class="dl-grid">
-            <a class="dl" data-os="mac" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener">
-              <b>macOS</b><span>Apple Silicon · Intel</span>
-            </a>
-            <a class="dl" data-os="win" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener">
-              <b>Windows</b><span>10 (2004+) · 11</span>
-            </a>
-            <a class="dl" data-os="linux" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener">
-              <b>Linux</b><span>.deb · .rpm · AppImage</span>
-            </a>
+        <div class="canvas canvas-dusk grain cta">
+          <div class="cta-inner reveal">
+            <img src="favicon.svg" alt="" width="56" height="56" />
+            <h2 class="serif">Look at them,<br />not at your notes.</h2>
+            <p>Free for macOS, Windows and Linux.</p>
+            <div class="dl-grid">
+              <a class="dl" data-os="mac" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener"><b>macOS</b><span>Apple Silicon · Intel</span></a>
+              <a class="dl" data-os="win" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener"><b>Windows</b><span>10 (2004+) · 11</span></a>
+              <a class="dl" data-os="linux" href="https://github.com/webbedpiyush/promptu/releases" target="_blank" rel="noopener"><b>Linux</b><span>.deb · .rpm · AppImage</span></a>
+            </div>
+            <p class="fine">Early release (v0.1). Builds aren't code-signed yet. <a href="https://github.com/webbedpiyush/promptu#develop" target="_blank" rel="noopener">Build from source</a></p>
           </div>
-          <p class="fine">Early release (v0.1). Builds aren't code-signed yet. <a href="https://github.com/webbedpiyush/promptu#develop" target="_blank" rel="noopener">Build from source</a></p>
         </div>
       </div>
     </section>
@@ -409,8 +490,8 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="#top"><img src="favicon.svg" alt="" width="22" height="22" /><span>Promptu</span></a>
-      <p>Open source under the MIT licence.</p>
+      <a class="brand" href="#top"><img src="favicon.svg" alt="" width="20" height="20" /><span class="serif">Promptu</span></a>
+      <p>The invisible teleprompter. Open source under the MIT licence.</p>
       <nav>
         <a href="https://github.com/webbedpiyush/promptu" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/webbedpiyush/promptu/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>

@@ -1,4 +1,4 @@
-// Promptu landing page: the live prompter demo, the "what they see" toggle, and small touches.
+// Promptu landing page: the live prompter demo, the "what they see" toggles, and small touches.
 document.documentElement.classList.add("js");
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -13,7 +13,10 @@ const playBtn = $("#demo-play");
 const speed = $("#demo-speed");
 const speedOut = $("#demo-speed-out");
 
-const words = track.textContent.replace(/\[[^\]]*\]|\([^)]*\)/g, "").split(/\s+/).filter((w) => /\w/.test(w)).length;
+const words = track.textContent
+  .replace(/\[[^\]]*\]|\([^)]*\)/g, "")
+  .split(/\s+/)
+  .filter((w) => /\w/.test(w)).length;
 let wpm = Number(speed.value);
 let offset = 0;
 let playing = !reduceMotion;
@@ -32,11 +35,10 @@ function frame(now) {
   last = now;
   if (playing && now > holdUntil) {
     // Same idea as the app: the whole script takes words / wpm minutes.
-    const pxPerSec = maxOffset() / ((words / wpm) * 60);
-    offset += pxPerSec * dt;
+    offset += (maxOffset() / ((words / wpm) * 60)) * dt;
     if (offset >= maxOffset()) {
       offset = 0;
-      holdUntil = now + 1400; // pause at the top before going round again
+      holdUntil = now + 1400; // rest at the top before going round again
     }
     track.style.transform = `translateY(${-offset}px)`;
     fill.style.width = `${(offset / maxOffset()) * 100}%`;
@@ -62,25 +64,46 @@ speed.addEventListener("input", () => {
 setFill(speed);
 
 // ---------- your screen / what they see ----------
-const viewButtons = $$(".seg button");
+function radioGroup(buttons, attr, onPick) {
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      for (const o of buttons) o.setAttribute("aria-checked", String(o === b));
+      onPick(b.dataset[attr]);
+    });
+  }
+}
+const viewButtons = $$(".demo .seg button");
 function setView(view) {
   demo.dataset.view = view;
   for (const b of viewButtons) b.setAttribute("aria-checked", String(b.dataset.view === view));
 }
-for (const b of viewButtons) b.addEventListener("click", () => setView(b.dataset.view));
+radioGroup(viewButtons, "view", setView);
+
 // A link to #what-they-see opens the demo the way the call sees it.
 if (location.hash === "#what-they-see") {
   setView("them");
   requestAnimationFrame(() => demo.scrollIntoView({ block: "center" }));
 }
-for (const link of $$("[data-jump]")) {
-  link.addEventListener("click", () => {
-    setView(link.dataset.jump);
-    demo.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-  });
+
+// The dark band: flips on its own until someone picks a side.
+const bandStage = $("#band-stage");
+const bandButtons = $$("#band-seg button");
+let bandTouched = false;
+function setBand(v) {
+  bandStage.dataset.band = v;
+  for (const b of bandButtons) b.setAttribute("aria-checked", String(b.dataset.band === v));
+}
+radioGroup(bandButtons, "band", (v) => {
+  bandTouched = true;
+  setBand(v);
+});
+if (!reduceMotion) {
+  setInterval(() => {
+    if (!bandTouched) setBand(bandStage.dataset.band === "you" ? "them" : "you");
+  }, 2600);
 }
 
-// A ticking call clock, for life.
+// A ticking call clock.
 const clock = $("#call-time");
 let secs = 12 * 60 + 4;
 setInterval(() => {
@@ -90,18 +113,40 @@ setInterval(() => {
 
 // ---------- download for this OS ----------
 const ua = navigator.userAgent;
-const os = /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "mac" : /Win/i.test(ua) ? "win" : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? "linux" : null;
+const os = /iPhone|iPad|Android/i.test(ua)
+  ? null
+  : /Mac/i.test(ua)
+    ? "mac"
+    : /Win/i.test(ua)
+      ? "win"
+      : /Linux|X11/i.test(ua)
+        ? "linux"
+        : null;
 const osName = { mac: "macOS", win: "Windows", linux: "Linux" };
 if (os) {
-  $("#hero-download-label").textContent = `Download for ${osName[os]}`;
+  $("#os-name").textContent = osName[os];
   $(`.dl[data-os="${os}"]`)?.classList.add("recommended");
 }
 
-// ---------- nav border once scrolled ----------
-const nav = $(".nav");
-const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+// ---------- nav background once scrolled ----------
+const nav = $("#nav");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// ---------- floaters drift a little with the pointer ----------
+if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+  const floaters = $$(".fl");
+  window.addEventListener("pointermove", (e) => {
+    const x = e.clientX / window.innerWidth - 0.5;
+    const y = e.clientY / window.innerHeight - 0.5;
+    floaters.forEach((el, i) => {
+      const depth = ((i % 4) + 1) * 4;
+      el.style.setProperty("--px", `${x * depth}px`);
+      el.style.setProperty("--py", `${y * depth}px`);
+    });
+  });
+}
 
 // ---------- reveal on scroll ----------
 if ("IntersectionObserver" in window && !reduceMotion) {
@@ -114,21 +159,12 @@ if ("IntersectionObserver" in window && !reduceMotion) {
         }
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
   );
   $$(".reveal").forEach((el, i) => {
-    // Stagger siblings a little.
-    el.style.transitionDelay = `${Math.min(i % 4, 3) * 60}ms`;
+    el.style.transitionDelay = `${(i % 3) * 70}ms`;
     io.observe(el);
   });
 } else {
   $$(".reveal").forEach((el) => el.classList.add("in"));
-}
-
-// ---------- card light follows the pointer ----------
-for (const card of $$(".card")) {
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-  });
 }
