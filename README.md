@@ -20,6 +20,17 @@ screenshots and recordings wherever the operating system allows it.
   <sub>The prompter panel while it scrolls. It hangs under the camera, and screen sharing doesn't see it<br>(these screenshots were taken with <b>Hide from screen sharing</b> turned off).</sub>
 </p>
 
+## Demo
+
+<p align="center">
+  <a href="https://youtu.be/YViI2NctZE8">
+    <img src="docs/demo/poster.jpg" alt="Promptu demo video: the prompter panel under the camera, and what the call sees when you share" width="880">
+  </a>
+  <br>
+  <sub><a href="https://youtu.be/YViI2NctZE8">Watch the 34-second demo on YouTube</a> · or <a href="site/demo.mp4">download the MP4</a>.
+  The video's source is <a href="docs/demo/video.html">docs/demo/video.html</a>.</sub>
+</p>
+
 ## Download
 
 Installers for macOS (Apple Silicon and Intel), Windows and Linux are attached to each

@@ -616,6 +616,17 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .split-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
 .split-head p { margin: 0; color: var(--muted); font-size: 17px; max-width: 460px; }
 .shot { border-radius: 12px; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
+
+/* demo video */
+.video-section { padding-top: 40px; }
+.video-sub { margin: 14px auto 0; max-width: 520px; color: var(--muted); font-size: 17px; }
+.video-frame { margin: 40px auto 0; max-width: 980px; border-radius: 20px; overflow: hidden; background: #e9e5dd; box-shadow: var(--shadow-card); }
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* Product Hunt badge */
+.ph-badge { display: block; width: 250px; margin: 22px auto 0; border-radius: 10px; }
+.ph-badge img { display: block; width: 250px; height: 54px; }
+.cta .ph-badge { margin-top: 26px; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 36px; }
 .trio h3 { font-size: 23px; margin-bottom: 6px; }
 .trio p { margin: 0; color: var(--muted); font-size: 15px; }
